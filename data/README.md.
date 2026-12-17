@@ -15,9 +15,11 @@ The notebook rebuilds this file by itself when it is missing. Keeping it here le
 ## Columns
 
 ### Generation, in MW (`gen_*`)
+
 `gen_lignite`, `gen_hard_coal`, `gen_gas`, `gen_other_conventional`, `gen_wind_onshore`, `gen_wind_offshore`, `gen_solar`, `gen_biomass`, `gen_hydro`, `gen_pumped_storage`, `gen_other_renewables`
 
 ### Consumption, in MW (`cons_*`)
+
 | Column | Meaning |
 |---|---|
 | `cons_actual_load` | Total electricity consumption |
@@ -25,6 +27,7 @@ The notebook rebuilds this file by itself when it is missing. Keeping it here le
 | `cons_pumped_storage` | Electricity used to fill pumped storage |
 
 ### Prices, in EUR/MWh (`price_*`)
+
 | Column | Meaning |
 |---|---|
 | `price_DE_LU` | **Target**: Germany-Luxembourg day-ahead price |
@@ -34,11 +37,13 @@ The notebook rebuilds this file by itself when it is missing. Keeping it here le
 The neighbouring prices are only used in the side analysis (Section 5.5). The main analysis leaves them out.
 
 ### Forecasts, in MW (`forecast_*`)
+
 `forecast_wind_offshore`, `forecast_wind_onshore`, `forecast_solar`, `forecast_wind_solar`, `forecast_gen_total`
 
 Note: `forecast_solar` is stored with a negative sign in this file (all its values are below zero). The notebook does not use the forecast columns as predictors.
 
 ### Weather (`weather_*`, Open-Meteo)
+
 | Column | Unit |
 |---|---|
 | `weather_temperature` | degrees C |
@@ -49,6 +54,7 @@ Note: `forecast_solar` is stored with a negative sign in this file (all its valu
 | `weather_solar_radiation` | W/m2 |
 
 ### Calendar
+
 `hour`, `day`, `day_of_week` (0 = Monday), `month`, `year`, `day_of_year`, `is_weekend` (0/1), `is_holiday` (0/1, German public holidays)
 
 ## Missing values
@@ -67,8 +73,6 @@ The notebook drops every row that still has a gap in the columns it uses.
 
 ## Load it
 
-```python
-import pandas as pd
-df = pd.read_csv("data/smard_final.csv", index_col=0)
-df.index = pd.to_datetime(df.index, utc=True).tz_convert("Europe/Berlin")
-```
+    import pandas as pd
+    df = pd.read_csv("data/smard_final.csv", index_col=0)
+    df.index = pd.to_datetime(df.index, utc=True).tz_convert("Europe/Berlin")
